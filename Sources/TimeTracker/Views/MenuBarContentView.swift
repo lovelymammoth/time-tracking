@@ -42,6 +42,7 @@ struct MenuBarContentView: View {
         .frame(width: 320)
         .onAppear(perform: setDefaultSelection)
         .onChange(of: store.clients) { _ in setDefaultSelection() }
+        .onChange(of: store.runningProjectId) { _ in setDefaultSelection() }
         .onChange(of: selectedClientId) { _ in
             selectedProjectId = store.isRunning
                 ? store.runningProjectId

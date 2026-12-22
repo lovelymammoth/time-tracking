@@ -2,6 +2,17 @@ import SwiftUI
 import AppKit
 
 @main
+enum Launcher {
+    static func main() {
+        // Launched by an MCP client: serve tools over stdio without starting the UI.
+        if CommandLine.arguments.contains("--mcp") {
+            MCPServer().run()
+        } else {
+            TimeTrackerApp.main()
+        }
+    }
+}
+
 struct TimeTrackerApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     @StateObject private var store = DataStore()

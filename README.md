@@ -28,6 +28,8 @@ Allow syncing to finish before opening the app on another Mac. Do not edit the s
 
 The app includes a [Model Context Protocol](https://modelcontextprotocol.io) server. MCP clients start it themselves by running the app's executable with `--mcp`; it talks over stdin/stdout, opens no network port, and works whether or not the menu bar app is running.
 
+The **MCP** tab in the main window has these setup instructions ready to copy, with the right path for your copy of the app.
+
 **Claude Code**
 
 ```bash
@@ -112,7 +114,7 @@ System Settings → General → Login Items → add `Time Tracker.app`.
 Sources/TimeTracker/
   Models/         Client, Project, TimeEntry
   Store/          DataStore (persistence + stopwatch state), AppNavigation
-  Views/          Menu bar UI, Clients & Projects, Time Log, Storage, entry edit sheet
+  Views/          Menu bar UI, Clients & Projects, Time Log, Storage, MCP, entry edit sheet
   MCP/            MCP server (JSON-RPC over stdio) and its tools
   Export/         Native XLSX (hand-written OOXML, zipped) and PDF (Core Graphics) exporters
   TimeTrackerApp.swift  App entry point (MenuBarExtra + main window, or the MCP server with --mcp)

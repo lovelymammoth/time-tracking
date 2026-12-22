@@ -4,6 +4,7 @@ enum MainTab: String, CaseIterable, Identifiable {
     case clients
     case log
     case storage
+    case mcp
 
     var id: String { rawValue }
 }

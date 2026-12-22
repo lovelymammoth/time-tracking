@@ -196,6 +196,21 @@ final class MCPServerTests: XCTestCase {
         XCTAssertEqual(try call("get_timer")["state"] as? String, "running")
     }
 
+    // MARK: Client setup
+
+    func testSetupTextEscapesTheExecutablePath() throws {
+        let path = #"/Apps/Mike's "Time" Tracker"#
+        let setup = MCPClientSetup(executablePath: path)
+        XCTAssertEqual(
+            setup.claudeCodeCommand,
+            #"claude mcp add --scope user time-tracker -- '/Apps/Mike'\''s "Time" Tracker' --mcp"#
+        )
+        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(setup.jsonConfiguration.utf8)) as? [String: Any])
+        let server = (json["mcpServers"] as? [String: Any])?["time-tracker"] as? [String: Any]
+        XCTAssertEqual(server?["command"] as? String, path)
+        XCTAssertEqual(server?["args"] as? [String], ["--mcp"])
+    }
+
     // MARK: Helpers
 
     private func makeStore(isHeadless: Bool = false) -> DataStore {

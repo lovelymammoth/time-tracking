@@ -23,6 +23,12 @@ struct MainWindowView: View {
                     Label("Storage", systemImage: "externaldrive.badge.icloud")
                 }
                 .tag(MainTab.storage)
+
+            MCPView()
+                .tabItem {
+                    Label("MCP", systemImage: "sparkles")
+                }
+                .tag(MainTab.mcp)
         }
         .frame(minWidth: 780, minHeight: 540)
     }

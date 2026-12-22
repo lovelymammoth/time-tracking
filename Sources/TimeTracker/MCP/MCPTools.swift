@@ -25,6 +25,15 @@ final class MCPTools {
         var run: (DataStore, MCPArguments) throws -> [String: Any]
     }
 
+    /// What the app shows about a tool.
+    struct Summary: Identifiable {
+        var name: String
+        var title: String
+        var isReadOnly: Bool
+
+        var id: String { name }
+    }
+
     private let makeStore: () -> DataStore
     private let now: () -> Date
     private lazy var tools = makeTools()
@@ -35,6 +44,10 @@ final class MCPTools {
     ) {
         self.makeStore = makeStore
         self.now = now
+    }
+
+    var summaries: [Summary] {
+        tools.map { Summary(name: $0.name, title: $0.title, isReadOnly: $0.isReadOnly) }
     }
 
     var definitions: [[String: Any]] {
